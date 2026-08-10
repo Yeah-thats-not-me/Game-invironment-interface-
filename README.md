@@ -91,6 +91,11 @@ photo often exceeds it) and it's a one-time cost — every other page on the
 site (`work.html`, `words.html`, `contact.html`, `fallback.html`) is
 plain HTML/CSS with no WebGL dependency at all.
 
+## Deployment
+
+Hosted on GitHub Pages, building from the `main` branch (`/ (root)`).
+Merges to `main` trigger a fresh Pages build automatically.
+
 ## Running locally
 
 No build step — just serve the folder statically, e.g.:
