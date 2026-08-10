@@ -131,6 +131,42 @@ a { color: inherit; }
 }
 .studio-title span { color: var(--ink-dim); font-weight: 400; }
 
+.station-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+.station-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  text-align: center;
+  white-space: nowrap;
+}
+.station-label .name {
+  display: block;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #d3d7e6;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.9);
+  transition: color 0.15s ease;
+}
+.station-label.active .name { color: #ffffff; }
+.station-label .hint {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-top: 2px;
+  opacity: 0;
+  transform: translateY(-3px);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.station-label.active .hint { opacity: 1; transform: translateY(0); }
+
 .intro-overlay {
   position: fixed;
   inset: 0;

@@ -30,7 +30,8 @@
 <div class="studio-title">Studio <span>· a design practice</span></div>
 
 <div class="game-shell" id="gameShell">
-  <canvas id="gameCanvas" aria-label="Interactive studio scene. Use arrow keys, WASD, or tap to move your character to the Work, Words, or Contact stations." role="img"></canvas>
+  <canvas id="gameCanvas" aria-label="Interactive 3D studio scene. Use arrow keys, WASD, or tap to move your character to the Work, Words, or Contact stations." role="img"></canvas>
+  <div class="station-labels" id="stationLabels" aria-hidden="true"></div>
 
   <div class="hud">
     <div class="hud-hint" id="hudHint">Arrow keys / WASD to walk · tap the floor to move · Enter to interact</div>
@@ -51,6 +52,7 @@
   </div>
 </div>
 
-<script src="js/game.js"></script>
+<script type="module" src="js/game.js"></script>
+<script nomodule>window.location.replace("fallback.html");</script>
 </body>
 </html>
