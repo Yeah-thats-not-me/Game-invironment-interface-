@@ -167,6 +167,53 @@ a { color: inherit; }
 }
 .station-label.active .hint { opacity: 1; transform: translateY(0); }
 
+.progress-pips {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  gap: 7px;
+  pointer-events: none;
+}
+.progress-pips .pip {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0.4;
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.progress-pips .pip[data-station="work"] { color: var(--accent-work); }
+.progress-pips .pip[data-station="words"] { color: var(--accent-words); }
+.progress-pips .pip[data-station="contact"] { color: var(--accent-contact); }
+.progress-pips .pip.visited {
+  opacity: 1;
+  background: currentColor;
+  box-shadow: 0 0 9px currentColor;
+  transform: scale(1.2);
+}
+
+.toast {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  z-index: 25;
+  transform: translate(-50%, -8px);
+  background: rgba(18, 20, 28, 0.9);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
 .intro-overlay {
   position: fixed;
   inset: 0;
