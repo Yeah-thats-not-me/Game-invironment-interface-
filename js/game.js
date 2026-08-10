@@ -38,8 +38,8 @@ function init() {
   if ("outputColorSpace" in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   var scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0c0d13);
-  scene.fog = new THREE.Fog(0x0c0d13, 4, 15);
+  scene.background = new THREE.Color(0xbfe3f2);
+  scene.fog = new THREE.Fog(0xbfe3f2, 6, 17);
 
   var camera = new THREE.PerspectiveCamera(50, 1, 0.1, 60);
 
@@ -55,10 +55,10 @@ function init() {
   // ---------------------------------------------------------------
   // Lighting
   // ---------------------------------------------------------------
-  var hemi = new THREE.HemisphereLight(0x596178, 0x0a0b10, 1.1);
+  var hemi = new THREE.HemisphereLight(0xeaf6ff, 0xbfe0a0, 1.6);
   scene.add(hemi);
 
-  var sun = new THREE.DirectionalLight(0xfff2d9, 1.4);
+  var sun = new THREE.DirectionalLight(0xfffaf0, 1.8);
   sun.position.set(4, 6.5, 3.5);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -71,32 +71,30 @@ function init() {
   sun.shadow.bias = -0.003;
   scene.add(sun);
 
-  var fill = new THREE.PointLight(0xffd166, 0.5, 10, 2);
-  fill.position.set(-2, 2.4, 2.5);
+  var fill = new THREE.AmbientLight(0xffffff, 0.35);
   scene.add(fill);
 
   // ---------------------------------------------------------------
   // Ground + garden walls
   // ---------------------------------------------------------------
-  var floorMat = new THREE.MeshStandardMaterial({ color: 0x142117, roughness: 1, metalness: 0 });
+  var floorMat = new THREE.MeshStandardMaterial({ color: 0x6fbf5e, roughness: 1, metalness: 0 });
   var floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM_W, ROOM_D), floorMat);
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
 
-  var grid = new THREE.GridHelper(Math.max(ROOM_W, ROOM_D), 22, 0x2c3f2c, 0x1c2a1e);
+  var grid = new THREE.GridHelper(Math.max(ROOM_W, ROOM_D), 22, 0x5aab49, 0x62b551);
   grid.position.y = 0.005;
   grid.material.transparent = true;
-  grid.material.opacity = 0.4;
+  grid.material.opacity = 0.35;
   scene.add(grid);
 
   // ---------------------------------------------------------------
-  // Bushes & flowers (defined before the gate below, which plants a
-  // couple of bushes as vines on the gate posts)
+  // Bushes & flowers
   // ---------------------------------------------------------------
   var bushMats = [
-    new THREE.MeshStandardMaterial({ color: 0x2f5c3a, roughness: 0.85 }),
-    new THREE.MeshStandardMaterial({ color: 0x3a6b45, roughness: 0.85 })
+    new THREE.MeshStandardMaterial({ color: 0x4fa354, roughness: 0.85 }),
+    new THREE.MeshStandardMaterial({ color: 0x5fbf5f, roughness: 0.85 })
   ];
   function makeBush(x, z, scale) {
     scale = scale || 1;
@@ -116,8 +114,8 @@ function init() {
     return group;
   }
 
-  var flowerColors = [0xffb6d9, 0xfff2a8, 0xf4f1ea, 0xc9a6ff];
-  var flowerStemMat = new THREE.MeshStandardMaterial({ color: 0x2f5c3a, roughness: 0.8 });
+  var flowerColors = [0xffb6d9, 0xfff2a8, 0xffffff, 0xc9a6ff];
+  var flowerStemMat = new THREE.MeshStandardMaterial({ color: 0x4fa354, roughness: 0.8 });
   function makeFlowerPatch(x, z, count) {
     for (var i = 0; i < count; i++) {
       var fx = x + (Math.random() - 0.5) * 0.55;
@@ -137,8 +135,8 @@ function init() {
     }
   }
 
-  var wallMat = new THREE.MeshStandardMaterial({ color: 0x33362f, roughness: 0.95 });
-  var wallCapMat = new THREE.MeshStandardMaterial({ color: 0x46493f, roughness: 0.85 });
+  var wallMat = new THREE.MeshStandardMaterial({ color: 0xd8cfae, roughness: 0.9 });
+  var wallCapMat = new THREE.MeshStandardMaterial({ color: 0xeee5c8, roughness: 0.8 });
   var wallH = 1.7;
 
   function addWall(w, d, x, z) {
@@ -155,22 +153,6 @@ function init() {
   addWall(ROOM_W, 0.2, 0, -ROOM_D / 2);
   addWall(0.2, ROOM_D, -ROOM_W / 2, 0);
   addWall(0.2, ROOM_D, ROOM_W / 2, 0);
-
-  // Garden gate at the entrance (front edge is open — this just frames it)
-  var gatePostMat = new THREE.MeshStandardMaterial({ color: 0x3a3d34, roughness: 0.9 });
-  [-1.15, 1.15].forEach(function (gx) {
-    var post = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.6, 0.22), gatePostMat);
-    post.position.set(gx, 0.8, bounds.zMax + 0.35);
-    post.castShadow = true;
-    scene.add(post);
-    var vine = makeBush(gx, bounds.zMax + 0.35, 0.4);
-    vine.position.y = 1.55;
-    scene.add(vine);
-  });
-  var lintel = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.18, 0.22), gatePostMat);
-  lintel.position.set(0, 1.65, bounds.zMax + 0.35);
-  lintel.castShadow = true;
-  scene.add(lintel);
 
   var matEdge = new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.12 });
   var mat = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.5), matEdge);
@@ -207,19 +189,16 @@ function init() {
     group.position.set(FOUNTAIN.x, 0, FOUNTAIN.z);
     scene.add(group);
 
-    var stoneMat = new THREE.MeshStandardMaterial({ color: 0x3a3d38, roughness: 0.85 });
+    var stoneMat = new THREE.MeshStandardMaterial({ color: 0xe4dcc4, roughness: 0.85 });
     var basin = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.72, 0.22, 28), stoneMat);
     basin.position.y = 0.11;
     basin.castShadow = true;
     basin.receiveShadow = true;
     group.add(basin);
 
-    var waterMat = new THREE.MeshStandardMaterial({
-      color: 0x2f7f8c, roughness: 0.25, metalness: 0.15,
-      emissive: 0x1c5560, emissiveIntensity: 0.4
-    });
+    var waterMat = new THREE.MeshBasicMaterial({ color: 0x3fb6cc });
     var water = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.02, 28), waterMat);
-    water.position.y = 0.21;
+    water.position.y = 0.235;
     group.add(water);
 
     var column = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.5, 12), stoneMat);
@@ -247,7 +226,7 @@ function init() {
     obstacles.push({ x: FOUNTAIN.x, z: FOUNTAIN.z, r: 0.85 });
 
     fountainAnimators.push(function (t, dt) {
-      water.position.y = 0.21 + Math.sin(t * 1.4) * 0.004;
+      water.position.y = 0.235 + Math.sin(t * 1.4) * 0.004;
       water.rotation.y += dt * 0.12;
       droplets.forEach(function (d) {
         var lt = (t * 0.55 + d.phase) % 1;
@@ -260,7 +239,7 @@ function init() {
     });
   })();
 
-  // A couple of freestanding bushes the player has to walk around.
+  // Freestanding bushes the player has to walk around.
   [[-1.9, 1.3, 0.42], [1.9, 1.3, 0.42], [-1.6, 2.55, 0.36], [1.6, 2.55, 0.36]].forEach(function (b) {
     makeBush(b[0], b[1], 1.1);
     obstacles.push({ x: b[0], z: b[1], r: b[2] });
