@@ -137,7 +137,7 @@ function init() {
 
   var wallMat = new THREE.MeshStandardMaterial({ color: 0xd8cfae, roughness: 0.9 });
   var wallCapMat = new THREE.MeshStandardMaterial({ color: 0xeee5c8, roughness: 0.8 });
-  var wallH = 1.7;
+  var wallH = 0.5; // roughly player height — a low retaining wall, not a barrier to sight
 
   function addWall(w, d, x, z) {
     var wall = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, d), wallMat);
@@ -151,6 +151,7 @@ function init() {
     scene.add(cap);
   }
   addWall(ROOM_W, 0.2, 0, -ROOM_D / 2);
+  addWall(ROOM_W, 0.2, 0, ROOM_D / 2);
   addWall(0.2, ROOM_D, -ROOM_W / 2, 0);
   addWall(0.2, ROOM_D, ROOM_W / 2, 0);
 
